@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feijmo Schoonmaakdiensten — Fris, Flexibel en Fijn</title>
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-feijmo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon-feijmo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+#diensten,#werkwijze,#over-ons,#contact{scroll-margin-top:90px}
+:root{
+  --ink:#0b1d3a;
+  --ink-2:#1d2f4f;
+  --accent:#5b7cf0;
+  --dot:#4db8f5;
+  --panel:#0e1f3d;
+  --panel-line:rgba(255,255,255,.12);
+  --gut:clamp(20px,5.7vw,82px);
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+html,body{background:#fff;-webkit-font-smoothing:antialiased;font-family:'Inter Tight',system-ui,sans-serif}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* Atmo */
+.atmo{position:fixed;inset:0;z-index:0;pointer-events:none;background:#fff}
+.atmo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+main{position:relative;z-index:1}
+
+/* Keyframes */
+@keyframes navin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Nav */
+.nav{
+  position:fixed;z-index:50;top:20px;
+  left:var(--gut);right:var(--gut);
+  height:60px;border-radius:999px;
+  background:#fff;display:flex;align-items:center;
+  padding:0 10px 0 22px;
+  box-shadow:0 1px 0 rgba(11,29,58,.04),0 10px 30px -18px rgba(11,29,58,.25);
+  opacity:0;animation:navin .9s var(--ease) .15s forwards;
+}
+.nav-brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.nav-brand span{font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.nav-links{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;gap:31px;list-style:none;
+}
+.nav-links a{font-size:14px;font-weight:500;letter-spacing:-.005em;opacity:.92;transition:opacity .2s}
+.nav-links a:hover{opacity:.55}
+.nav-right{margin-left:auto;display:flex;align-items:center}
+.nav-login{font-size:14px;font-weight:500;padding:0 14px;cursor:pointer;transition:padding .35s var(--ease)}
+.nav.on .nav-login{padding-right:0}
+.navcta{
+  width:42px;height:42px;overflow:hidden;border-radius:999px;
+  margin-left:-42px;transform:scale(0);transform-origin:100% 50%;
+  transition:transform .35s var(--ease),width .65s var(--ease) .22s,margin .35s var(--ease);
+  flex-shrink:0;
+}
+.nav.on .navcta{width:186px;margin-left:16px;transform:scale(1)}
+.navcta .btn{width:186px}
+.navcta .lbl{opacity:0;transition:opacity .4s .45s}
+.nav.on .navcta .lbl{opacity:1}
+
+/* Button */
+.btn{
+  position:relative;display:inline-flex;align-items:center;
+  height:42px;padding:0 46px 0 18px;border-radius:999px;
+  background:var(--ink);color:#fff;
+  font-size:13.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;
+  cursor:pointer;border:none;font-family:inherit;
+  transition:background .2s;
+  overflow:hidden;
+}
+.btn .dot{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  width:10px;height:10px;border-radius:50%;background:var(--dot);
+  box-shadow:0 0 10px rgba(77,184,245,.7);
+  display:flex;align-items:center;justify-content:center;
+  transition:width .45s var(--ease),height .45s var(--ease),right .45s var(--ease),margin-top .45s var(--ease),box-shadow .45s var(--ease);
+  flex-shrink:0;
+}
+.btn .dot svg{opacity:0;transform:translateX(-4px);transition:opacity .3s .05s,transform .3s .05s}
+.btn:hover .dot{width:32px;height:32px;right:5px;box-shadow:none}
+.btn:hover .dot svg{opacity:1;transform:none}
+
+.btn.lg{height:62px;padding:0 62px 0 28px;font-size:17px}
+.btn.lg .dot{width:14px;height:14px;right:24px}
+.btn.lg:hover .dot{width:48px;height:48px;right:7px}
+
+/* Fade-up */
+.fade-up{opacity:0;transform:translateY(14px)}
+body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:var(--rv-d,0s)}
+.reveal.vis{opacity:1;transform:none}
+
+/* Hero */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+#h1{
+  position:absolute;left:var(--gut);top:21.5vh;
+  font-size:clamp(34px,4.65vw,70px);font-weight:400;
+  line-height:1.03;letter-spacing:-.035em;white-space:nowrap;
+  color:var(--ink);
+}
+#h1 .hl{color:var(--accent)}
+.trust{
+  position:absolute;left:var(--gut);top:58vh;
+  font-size:clamp(15px,1.28vw,19px);letter-spacing:-.015em;color:var(--ink-2);
+  --d:1.15s;
+}
+.hero-ctas{position:absolute;left:var(--gut);bottom:7.5vh;display:flex;align-items:center;gap:14px}
+.btn-ghost{display:inline-flex;align-items:center;height:62px;padding:0 28px;border-radius:999px;border:1.5px solid rgba(11,29,58,.2);background:transparent;color:var(--ink);font-size:17px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;font-family:inherit;transition:border-color .2s,opacity .2s}
+.btn-ghost:hover{border-color:rgba(11,29,58,.5)}
+
+/* Logo grid */
+.logos{
+  position:absolute;right:0;width:50%;top:55vh;bottom:0;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;
+}
+.logo-cell{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;
+  color:#3e4d68;font-size:11.5px;font-weight:600;letter-spacing:.03em;
+  position:relative;
+}
+.logo-cell::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,rgba(11,29,58,.08),rgba(11,29,58,.05));
+}
+.logo-cell:nth-child(n+5)::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:rgba(11,29,58,.06);
+}
+.logo-cell .lmark{display:flex;align-items:center;justify-content:center}
+
+
+/* Dark split */
+.split{
+  position:relative;z-index:2;background:var(--panel);color:#fff;
+  min-height:100vh;display:grid;grid-template-columns:58.3% 41.7%;
+}
+.split .l{
+  padding-left:var(--gut);position:relative;
+}
+.split .l::before{
+  content:'';position:absolute;left:var(--gut);top:0;bottom:0;width:1px;
+  background:var(--panel-line);
+}
+#h2{
+  font-size:clamp(32px,3.15vw,48px);font-weight:400;
+  line-height:1.08;letter-spacing:-.03em;
+  padding:21vh 0 0 6.2vw;
+}
+#row{
+  margin-top:6.4vh;border-top:1px solid var(--panel-line);
+  display:grid;grid-template-columns:1fr 1.05fr;gap:24px;
+  padding:3vh 6vw 0 6.2vw;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
+}
+#row.vis{opacity:1;transform:none}
+#row h3{font-size:clamp(17px,1.4vw,21px);font-weight:400}
+#row p{font-size:clamp(13px,1.1vw,16px);line-height:1.38;color:rgba(255,255,255,.5);max-width:20em}
+#row p strong{color:#fff;font-weight:500}
+.split .r{position:relative;overflow:hidden}
+#ship{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 60%;
+  transform-origin:50% 60%;
+}
+
+/* Services section */
+.services{background:#fff;padding:clamp(60px,8vh,120px) var(--gut)}
+.services-head,.cards{max-width:1200px;margin-left:auto;margin-right:auto}
+.services-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:clamp(32px,5vh,64px)}
+.services-head-left{}
+.services-eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--dot);text-transform:uppercase;margin-bottom:16px}
+.services-eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--dot)}
+.services-h2{font-size:clamp(28px,3.5vw,52px);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+.services-h2 span{color:var(--dot)}
+.services-cta-top{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);opacity:.6;cursor:pointer;white-space:nowrap;margin-top:8px;transition:opacity .2s}
+.services-cta-top:hover{opacity:1}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card-img{height:220px;position:relative;overflow:hidden}
+.card-img-inner{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s var(--ease)}
+.card:hover .card-img-inner{transform:scale(1.04)}
+.card-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,31,61,.1) 30%,rgba(14,31,61,.85))}
+.card-img-title{position:absolute;bottom:16px;left:20px;right:20px;font-size:clamp(16px,1.4vw,20px);font-weight:700;color:#fff;letter-spacing:-.02em}
+.card-body{padding:20px 20px 0;flex:1;display:flex;flex-direction:column}
+.card-desc{font-size:clamp(13px,1vw,15px);line-height:1.5;color:rgba(255,255,255,.55);margin-bottom:18px}
+.card-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;flex:1}
+.card-features li{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.75)}
+.card-features li::before{content:'';width:20px;height:20px;border-radius:6px;background:rgba(77,184,245,.15);border:1px solid rgba(77,184,245,.3);flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 6l3 3 4-5' stroke='%234db8f5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+.card-actions{display:grid;grid-template-columns:1fr auto;gap:8px;padding:16px 20px}
+.card-btn-main{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:10px;background:var(--dot);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:opacity .2s}
+.card-btn-main:hover{opacity:.88}
+.card-btn-sec{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .2s}
+.card-btn-sec:hover{border-color:rgba(255,255,255,.5)}
+
+/* Werkwijze */
+.werkwijze{background:transparent;padding:clamp(100px,14vh,160px) var(--gut) clamp(60px,8vh,110px)}
+.werkwijze-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center}
+.slider-wrap{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;cursor:col-resize;user-select:none;touch-action:none}
+.slider-before,.slider-after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.slider-after{clip-path:inset(0 50% 0 0)}
+.slider-label{position:absolute;top:16px;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.slider-label-voor{left:16px;background:rgba(255,255,255,.9);color:var(--ink)}
+.slider-label-na{right:16px;background:var(--dot);color:var(--ink)}
+.slider-handle{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:3px;background:#fff;pointer-events:none}
+.slider-handle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(11,29,58,.25);display:flex;align-items:center;justify-content:center;background-image:url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 5l-4 4 4 4M12 5l4 4-4 4' stroke='%230b1d3a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+.werkwijze-text .services-eyebrow{color:var(--ink);opacity:.7}
+.werkwijze-h2{font-size:clamp(24px,2.8vw,42px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:12px 0 20px}
+.werkwijze-h2 span{color:var(--ink)}
+.werkwijze-steps{display:flex;flex-direction:column;gap:20px;margin-top:28px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step-num{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.75);border:1.5px solid rgba(11,29,58,.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink);flex-shrink:0}
+.step-text h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.step-text p{font-size:13.5px;line-height:1.55;color:var(--ink);opacity:.75}
+
+/* Over ons */
+.about{background:#dbeef9;padding:clamp(60px,8vh,110px) var(--gut)}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.about-h2{font-size:clamp(26px,3vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:12px 0 20px}
+.about-h2 em{font-style:normal;color:var(--ink);position:relative;display:inline-block}
+.about-h2 em::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--dot);border-radius:2px}
+.about-lead{font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:var(--ink);opacity:.8;margin-bottom:14px}
+.about-body{font-size:clamp(13px,1vw,15px);line-height:1.65;color:var(--ink);opacity:.6;margin-bottom:32px}
+.about-cta{background:var(--ink)}
+.about-right{display:flex;flex-direction:column;gap:12px;padding-top:0}
+.pillar{
+  background:#fff;border-radius:16px;padding:20px 22px;
+  border:1px solid rgba(11,29,58,.07);
+  display:flex;gap:18px;align-items:center;
+  box-shadow:0 2px 16px rgba(11,29,58,.06);
+  transition:box-shadow .25s,transform .25s;
+}
+.pillar:hover{box-shadow:0 8px 28px rgba(11,29,58,.12);transform:translateY(-2px)}
+.pillar-icon{
+  width:52px;height:52px;border-radius:14px;flex-shrink:0;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+}
+.pillar-body{}
+.pillar h3{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+.pillar p{font-size:14px;line-height:1.5;color:var(--ink);opacity:.6}
+
+/* Footer */
+.footer{background:var(--ink);color:#fff;padding:clamp(48px,6vh,80px) var(--gut) 0}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:220px 1fr;gap:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vh,64px);border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand{}
+.footer-tagline{font-size:13px;opacity:.45;margin-top:12px;letter-spacing:.01em}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.footer-col h4{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.4;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{font-size:14px;opacity:.7;transition:opacity .2s}
+.footer-col a:hover{opacity:1}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:12px;opacity:.35;flex-wrap:wrap;gap:8px}
+
+/* Float pill */
+.float-pill{
+  position:fixed;bottom:28px;right:28px;z-index:200;
+  display:flex;align-items:center;gap:10px;
+  height:50px;padding:0 20px 0 22px;border-radius:999px;
+  background:var(--ink);color:#fff;
+  font-size:14px;font-weight:500;letter-spacing:-.01em;
+  border:none;cursor:pointer;font-family:inherit;
+  box-shadow:0 4px 24px rgba(11,29,58,.3);
+  transition:transform .2s var(--ease),box-shadow .2s;
+}
+.float-pill:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(11,29,58,.35)}
+.float-dot{width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 8px rgba(77,184,245,.7);flex-shrink:0}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(11,29,58,.55);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease);
+  padding:20px;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:#fff;border-radius:20px;
+  width:100%;max-width:500px;padding:32px;
+  position:relative;
+  transform:translateY(16px) scale(.98);
+  transition:transform .35s var(--ease);
+  height:min(520px,88vh);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.modal-overlay.open .modal{transform:none}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(11,29,58,.07);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+/* Slide wrapper */
+.modal-slides-wrap{overflow:hidden;flex:1;display:flex;flex-direction:column}
+.modal-slides{display:flex;transition:transform .4s var(--ease);flex:1}
+.modal-slide{min-width:100%;flex-shrink:0;display:flex;flex-direction:column}
+.modal-slide .modal-form{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding-bottom:4px}
+.modal-slide>.modal-submit{margin-top:12px;flex-shrink:0}
+/* Typography */
+.modal-eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dot);margin-bottom:10px}
+.modal-title{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px;line-height:1.15}
+.modal-sub{font-size:14px;line-height:1.55;color:var(--ink);opacity:.5;margin-bottom:20px}
+/* Dienst pills */
+.dienst-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dienst-opt{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:13px 16px;border:1.5px solid rgba(11,29,58,.13);
+  border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;
+  color:var(--ink);background:#fff;font-family:inherit;
+  transition:border-color .2s,background .2s,color .2s;
+  line-height:1.2;
+}
+.dienst-opt:hover{border-color:var(--dot);background:rgba(77,184,245,.06)}
+.dienst-opt.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+/* Step 2 */
+.modal-back{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--ink);opacity:.4;background:none;border:none;cursor:pointer;font-family:inherit;padding:0 0 16px;transition:opacity .2s}
+.modal-back:hover{opacity:.8}
+.selected-badge{display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink);background:rgba(77,184,245,.12);border:1px solid rgba(77,184,245,.3);border-radius:999px;padding:5px 12px;margin-bottom:20px}
+/* Form */
+.modal-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:12.5px;font-weight:500;color:var(--ink);opacity:.6}
+.form-group input{
+  font-family:inherit;font-size:14px;color:var(--ink);
+  border:1.5px solid rgba(11,29,58,.13);border-radius:10px;
+  padding:11px 14px;outline:none;
+  transition:border-color .2s;background:#fff;
+}
+.form-group input:focus{border-color:var(--dot)}
+.modal-submit{
+  height:50px;border-radius:999px;border:none;
+  background:var(--ink);color:#fff;
+  font-size:15px;font-weight:600;font-family:inherit;
+  cursor:pointer;margin-top:2px;
+  transition:opacity .2s;
+}
+.modal-submit:hover{opacity:.85}
+.dienst-next{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:50px;border-radius:999px;border:none;
+  background:var(--ink);color:#fff;
+  font-size:15px;font-weight:600;font-family:inherit;
+  cursor:pointer;margin-top:auto;width:100%;
+  opacity:.25;pointer-events:none;
+  transition:opacity .3s var(--ease);
+}
+.dienst-next.active{opacity:1;pointer-events:all}
+
+/* Responsive */
+@media(max-width:820px){
+  .nav-links{display:none}
+  .nav{height:54px;top:12px}
+  .navcta{margin-left:-38px}
+  .nav.on .navcta{margin-left:8px}
+  .nav-login{padding:0 6px}
+  #h1{top:17vh;font-size:7.4vw;white-space:normal;max-width:80vw}
+  .trust{top:44vh}
+  .logos{width:100%;top:50vh;bottom:18vh;grid-template-columns:repeat(3,1fr)}
+  .logo-cell{font-size:10px}
+  .hero-cta{bottom:6vh}
+  .cards{grid-template-columns:1fr}
+  .werkwijze-inner{grid-template-columns:1fr}
+  .about-inner{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-cols{grid-template-columns:1fr 1fr}
+  #h2{padding:16vh 0 0 6vw}
+  #row{grid-template-columns:1fr;padding:3vh 6vw 6vh}
+  .split .r{min-height:70vh}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .modal-overlay{padding:0;align-items:flex-end}
+  .modal{
+    border-radius:20px 20px 0 0;
+    max-width:100%;
+    height:82vh;
+    transform:translateY(40px) scale(1);
+  }
+  .modal-overlay.open .modal{transform:none}
+  .float-pill{bottom:20px;right:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="atmo"><canvas id="bg" width="96" height="60"></canvas></div>
+
+<header class="nav" id="nav">
+  <div class="nav-brand">
+    <img src="img/Feijmo Schoonmaakdiensten-logo.png" alt="Feijmo" style="height:54px;width:auto;display:block">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#werkwijze">Werkwijze</a></li>
+    <li><a href="#over-ons">Over ons</a></li>
+    <li><a href="#over-ons">Referenties</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+<div class="navcta">
+      <button class="btn" onclick="openModal()">
+        <span class="lbl">Vrijblijvende offerte</span>
+        <span class="dot">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M4.5 2.5L8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <h1 id="h1">Wij zijn <span class="hl">Feijmo</span>, uw schoonmaakpartner<br>voor woning en bedrijf</h1>
+    <p class="trust fade-up" style="--d:1.15s">Klanten in Beuningen en omstreken vertrouwen op Feijmo</p>
+    <div class="hero-ctas fade-up" style="--d:1.3s">
+      <button class="btn lg" onclick="openModal()">
+        Vrijblijvende offerte
+        <span class="dot">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 3.5L10.5 8 6 12.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+      <button class="btn-ghost lg">Bekijk onze diensten</button>
+    </div>
+    <div class="logos" id="logos">
+      <!-- Woningschoonmaak -->
+      <div class="logo-cell fade-up" style="--d:1.25s">
+        <div class="lmark">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+            <path d="M11 2L3 8v10h16V8L11 2Z" stroke="#3e4d68" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+            <rect x="8" y="12" width="6" height="6" rx="1" stroke="#3e4d68" stroke-width="1.4" fill="none"/>
+          </svg>
+        </div>
+        <span class="logo-text">Woningschoonmaak</span>
+      </div>
+      <!-- Zakelijke schoonmaak -->
+      <div class="logo-cell fade-up" style="--d:1.32s">
+        <div class="lmark">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+            <rect x="2" y="3" width="18" height="14" rx="1.5" stroke="#3e4d68" stroke-width="1.6" fill="none"/>
+            <path d="M7 8h8M7 12h5" stroke="#3e4d68" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">Zakelijke schoonmaak</span>
+      </div>
+      <!-- Glazenwassen -->
+      <div class="logo-cell fade-up" style="--d:1.39s">
+        <div class="lmark">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+            <rect x="3" y="2" width="16" height="16" rx="1.5" stroke="#3e4d68" stroke-width="1.6" fill="none"/>
+            <path d="M7 6l8 8M11 5l6 6" stroke="#3e4d68" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <span class="logo-text">Glazenwassen</span>
+      </div>
+      <!-- Vloeronderhoud -->
+      <div class="logo-cell fade-up" style="--d:1.42s">
+        <div class="lmark">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+            <path d="M2 15h18" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M11 14V5" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M6 9h10" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M6 9l2.5-4h7L18 9" stroke="#3e4d68" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <span class="logo-text">Vloeronderhoud</span>
+      </div>
+      <!-- Opleverschoonmaak -->
+      <div class="logo-cell fade-up" style="--d:1.49s">
+        <div class="lmark">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+            <rect x="3" y="3" width="16" height="14" rx="1.5" stroke="#3e4d68" stroke-width="1.6" fill="none"/>
+            <path d="M7 10l3 3 5-5" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">Opleverschoonmaak</span>
+      </div>
+      <!-- Periodiek onderhoud -->
+      <div class="logo-cell fade-up" style="--d:1.56s">
+        <div class="lmark">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+            <path d="M11 4a7 7 0 1 1-6 3.5" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <path d="M5 4l1 3.5L9.5 6" stroke="#3e4d68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <span class="logo-text">Periodiek onderhoud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Werkwijze -->
+  <section class="werkwijze" id="werkwijze">
+    <div class="werkwijze-inner">
+      <div class="slider-wrap reveal" id="slider">
+        <img class="slider-before" src="img/after.png" alt="Na">
+        <img class="slider-after" id="sliderAfter" src="img/before-foto.png" alt="Voor">
+        <span class="slider-label slider-label-voor">VOOR</span>
+        <span class="slider-label slider-label-na">NA</span>
+        <div class="slider-handle" id="sliderHandle"></div>
+      </div>
+      <div class="werkwijze-text">
+        <div class="services-eyebrow reveal" style="color:var(--ink);opacity:.5;margin-bottom:12px">Onze werkwijze</div>
+        <h2 class="werkwijze-h2 reveal" style="--rv-d:.1s">Zo netjes gaan<br>wij <span>te werk</span></h2>
+        <p class="reveal" style="font-size:clamp(14px,1.1vw,16px);line-height:1.65;color:var(--ink);opacity:.65;--rv-d:.2s">Resultaat dat maanden standhoudt. Wij werken met de juiste middelen, in de juiste volgorde — grondig, betrouwbaar en met oog voor detail.</p>
+        <div class="werkwijze-steps">
+          <div class="step reveal" style="--rv-d:.3s">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <h4>Inspectie & voorbereiding</h4>
+              <p>We beoordelen de situatie ter plaatse en kiezen de beste aanpak voor uw specifieke situatie.</p>
+            </div>
+          </div>
+          <div class="step reveal" style="--rv-d:.4s">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <h4>Professionele uitvoering</h4>
+              <p>Ons ervaren team werkt systematisch en efficiënt. We houden u op de hoogte van voortgang.</p>
+            </div>
+          </div>
+          <div class="step reveal" style="--rv-d:.5s">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <h4>Controle & oplevering</h4>
+              <p>Na afloop controleren we het resultaat samen met u. Pas als u tevreden bent, zijn wij klaar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="diensten">
+    <div class="services-head reveal">
+      <div class="services-head-left">
+        <div class="services-eyebrow">Onze diensten</div>
+        <h2 class="services-h2">Schoonmaak met<br><span>vakmanschap</span></h2>
+      </div>
+      <a class="services-cta-top" href="#">Offerte aanvragen &nbsp;↗</a>
+    </div>
+    <div class="cards">
+
+      <!-- Card 1 -->
+      <div class="card reveal" style="--rv-d:.1s">
+        <div class="card-img">
+          <div class="card-img-inner" style="background-image:url('img/woningschoonmaak.png')"></div>
+          <div class="card-img-overlay"></div>
+          <div class="card-img-title">Woningschoonmaak</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Professionele schoonmaak voor uw woning. Grondig, betrouwbaar en naar uw wens ingepland.</p>
+          <ul class="card-features">
+            <li>Reguliere schoonmaak</li>
+            <li>Lenteschoonmaak</li>
+            <li>Eindoplevering</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn-main">Meer info &nbsp;→</button>
+          <button class="card-btn-sec">Offerte &nbsp;↗</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card reveal" style="--rv-d:.2s">
+        <div class="card-img">
+          <div class="card-img-inner" style="background-image:url('img/zakelijkschoonmaak.png')"></div>
+          <div class="card-img-overlay"></div>
+          <div class="card-img-title">Zakelijke schoonmaak</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Schone werkplek voor uw medewerkers en klanten. Flexibel ingepland, professioneel uitgevoerd.</p>
+          <ul class="card-features">
+            <li>Kantoorschoonmaak</li>
+            <li>Zorglocaties</li>
+            <li>Periodiek onderhoud</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn-main">Meer info &nbsp;→</button>
+          <button class="card-btn-sec">Offerte &nbsp;↗</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card reveal" style="--rv-d:.3s">
+        <div class="card-img">
+          <div class="card-img-inner" style="background-image:url('img/specialschoonmaak.png')"></div>
+          <div class="card-img-overlay"></div>
+          <div class="card-img-title">Specialistisch onderhoud</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Van glazenwassen tot vloeronderhoud en bouwschoonmaak. Specialist op elk vlak.</p>
+          <ul class="card-features">
+            <li>Glazenwassen</li>
+            <li>Vloeronderhoud</li>
+            <li>Bouwschoonmaak</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn-main">Meer info &nbsp;→</button>
+          <button class="card-btn-sec">Offerte &nbsp;↗</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Over ons -->
+  <section class="about" id="over-ons">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="services-eyebrow reveal" style="color:var(--ink);opacity:.5">Over ons</div>
+        <h2 class="about-h2 reveal" style="--rv-d:.1s">Een jong en <em>dynamisch</em><br>schoonmaakbedrijf</h2>
+        <p class="about-lead reveal" style="--rv-d:.2s">Feijmo Schoonmaakdiensten is een modern bedrijf met een unieke kijk op schoonmaak. Wij geloven dat een schone omgeving begint bij een gemotiveerd team — fijn werken bij ons, fijn resultaat bij u.</p>
+        <p class="about-body reveal" style="--rv-d:.25s">Vanuit Beuningen bedienen wij particulieren en bedrijven in de regio. Onze medewerkers zijn communicatief, betrouwbaar en houden nauwkeurig bij wat er gedaan is en wat er nog staat te doen.</p>
+        <button class="btn lg about-cta" onclick="openModal()">
+          Vrijblijvende offerte
+          <span class="dot">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 3.5L10.5 8 6 12.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="about-right">
+        <div class="pillar reveal" style="--rv-d:.1s">
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.1L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l7.1-1.2z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Fris</h3>
+            <p>Jong, dynamisch en modern. Wij brengen een frisse kijk op schoonmaakdiensten.</p>
+          </div>
+        </div>
+        <div class="pillar reveal" style="--rv-d:.2s">
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Flexibel</h3>
+            <p>Dagelijks, wekelijks of op maat. Wij plannen in zoals het u uitkomt.</p>
+          </div>
+        </div>
+        <div class="pillar reveal" style="--rv-d:.3s">
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Fijn</h3>
+            <p>Prettig in de omgang, betrouwbaar in de uitvoering. Fijn werken met ons team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="img/Feijmo Schoonmaakdiensten-logo.png" alt="Feijmo" style="height:64px;width:auto;display:block">
+          <p class="footer-tagline">Fris, Flexibel en Fijn</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Diensten</h4>
+            <ul>
+              <li><a href="#">Woningschoonmaak</a></li>
+              <li><a href="#">Zakelijke schoonmaak</a></li>
+              <li><a href="#">Glazenwassen</a></li>
+              <li><a href="#">Vloeronderhoud</a></li>
+              <li><a href="#">Opleverschoonmaak</a></li>
+              <li><a href="#">Periodiek onderhoud</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Bedrijf</h4>
+            <ul>
+              <li><a href="#">Over ons</a></li>
+              <li><a href="#">Werkwijze</a></li>
+              <li><a href="#">Referenties</a></li>
+              <li><a href="#">Vrijblijvende offerte</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:0619636161">06 196 361 61</a></li>
+              <li><a href="mailto:info@feijmo.nl">info@feijmo.nl</a></li>
+              <li style="opacity:.45;cursor:default">Hommelstraat 34</li>
+              <li style="opacity:.45;cursor:default">6641KZ Beuningen</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Feijmo Schoonmaakdiensten</span>
+        <span>KvK 82635005 &nbsp;·&nbsp; BTW 862546308B01</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<button class="float-pill" id="floatPill" onclick="openModal()">
+  Offerte aanvragen
+  <span class="float-dot"></span>
+</button>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="#0b1d3a" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-slides-wrap">
+      <div class="modal-slides" id="modalSlides">
+
+        <!-- Stap 1: dienst kiezen -->
+        <div class="modal-slide">
+          <h2 class="modal-title" style="margin-bottom:16px">Welke dienst heeft<br>u nodig?</h2>
+          <div class="dienst-grid">
+            <button class="dienst-opt" onclick="toggleDienst(this)">Woningschoonmaak</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)">Zakelijke schoonmaak</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)">Glazenwassen</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)">Vloeronderhoud</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)">Opleverschoonmaak</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)">Periodiek onderhoud</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)" style="grid-column:1/-1">Anders / weet ik niet</button>
+          </div>
+          <button class="dienst-next" id="dienstNext" onclick="goStep(2)">Volgende →</button>
+        </div>
+
+        <!-- Stap 2: contactgegevens -->
+        <div class="modal-slide">
+          <button class="modal-back" onclick="goStep(1)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Terug
+          </button>
+          <h2 class="modal-title">Bijna klaar!</h2>
+          <p class="modal-sub">Wij nemen binnen 1 werkdag contact op.</p>
+          <div class="selected-badge" id="selectedBadge"></div>
+          <form class="modal-form" onsubmit="return false">
+            <div class="form-group">
+              <label>Naam</label>
+              <input type="text" placeholder="Uw naam">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Telefoonnummer</label>
+                <input type="tel" placeholder="06 — — — —">
+              </div>
+              <div class="form-group">
+                <label>E-mailadres</label>
+                <input type="email" placeholder="uw@email.nl">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Omschrijving (optioneel)</label>
+              <textarea placeholder="Vertel ons meer over uw situatie..." rows="3" style="font-family:inherit;font-size:14px;color:var(--ink);border:1.5px solid rgba(11,29,58,.13);border-radius:10px;padding:11px 14px;outline:none;resize:none;transition:border-color .2s;background:#fff;" onfocus="this.style.borderColor='var(--dot)'" onblur="this.style.borderColor='rgba(11,29,58,.13)'"></textarea>
+            </div>
+          </form>
+          <button type="button" class="modal-submit">Verstuur aanvraag →</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+// ── Tokens ──────────────────────────────────────────────────────────────────
+const BOWL_CORE   = [143,213,241]; // #8fd5f1
+const BOWL_RIM    = [184,227,247]; // #b8e3f7
+const WHITE       = [255,255,255];
+const REVEAL_ACC  = '#3f7cff';
+const GHOST_LIGHT = '#ffffff';
+const GHOST_DARK  = '#5c6f92';
+const ACC_DARK    = '#7dd4fc';
+const FINAL_DARK  = '#ffffff';
+const FINAL_LIGHT = '#0b1d3a';
+const ACC_LIGHT   = '#3f7cff';
+const HL_FINAL    = '#5b7cf0';
+
+// ── Canvas Bowl ─────────────────────────────────────────────────────────────
+const canvas = document.getElementById('bg');
+const ctx2d  = canvas.getContext('2d');
+const W = 96, H = 60;
+const imgData = ctx2d.createImageData(W, H);
+const px = imgData.data;
+
+// Scroll table
+const SQ   = [0,.03,.08,.18,.40,.66,.87,1.15,1.43,1.80];
+const STIP = [.30,.45,.65,.80,.95,1.05,1.05,1.10,1.30,2.40];
+const SHLF = [.34,.38,.38,.38,.38,.46,.66,.90,1.60,3.00];
+const SSFT = [.22,.26,.22,.22,.19,.16,.13,.10,.10,.10];
+
+function lerp(a,b,t){return a+(b-a)*t}
+function clamp01(v){return v<0?0:v>1?1:v}
+function smoothstep(t){t=clamp01(t);return t*t*(3-2*t)}
+
+function tableAt(q,arr){
+  if(q<=SQ[0]) return arr[0];
+  for(let i=1;i<SQ.length;i++){
+    if(q<=SQ[i]) return lerp(arr[i-1],arr[i],(q-SQ[i-1])/(SQ[i]-SQ[i-1]));
+  }
+  return arr[arr.length-1];
+}
+
+// Bowl state
+let curTip=-.3,curHalf=.3,curSoft=.1;
+let tgtTip=-.3,tgtHalf=.3,tgtSoft=.1;
+
+function mixRGB(a,b,t){
+  return [
+    Math.round(lerp(a[0],b[0],t)),
+    Math.round(lerp(a[1],b[1],t)),
+    Math.round(lerp(a[2],b[2],t))
+  ];
+}
+
+let animT = 0;
+function drawBowl(ts){
+  animT = ts||0;
+  const aspect = window.innerWidth / window.innerHeight;
+  const tip  = curTip;
+  const half = curHalf;
+  const soft = curSoft;
+
+  // Build polyline (48 points)
+  const N = 48;
+  const poly = [];
+  for(let i=0;i<N;i++){
+    const yy = -0.3 + (tip+0.3)*i/(N-1);
+    const cx = half*aspect*Math.pow(1-yy/tip,0.72);
+    const cy = yy;
+    poly.push([cx,cy]);
+  }
+
+  for(let yi=0;yi<H;yi++){
+    for(let xi=0;xi<W;xi++){
+      const py = yi/H; // 0..1
+      const px2 = Math.abs(xi/W-.5)*aspect; // from centre in height units
+
+      // Distance to nearest segment
+      let minDist = Infinity;
+      let inside = false;
+      for(let s=0;s<poly.length-1;s++){
+        const ax=poly[s][0],ay=poly[s][1];
+        const bx=poly[s+1][0],by=poly[s+1][1];
+        const dx=bx-ax,dy=by-ay;
+        const lenSq=dx*dx+dy*dy;
+        let t2=lenSq>0?clamp01(((px2-ax)*dx+(py-ay)*dy)/lenSq):0;
+        const nx=ax+t2*dx,ny=ay+t2*dy;
+        const d=Math.sqrt((px2-nx)*(px2-nx)+(py-ny)*(py-ny));
+        if(d<minDist) minDist=d;
+      }
+
+      // Sign: inside if py < tip and px2 < edge
+      const edgeX = tip>0?half*aspect*Math.pow(Math.max(0,1-py/tip),0.72):0;
+      if(py<tip && px2<edgeX) minDist=-minDist;
+
+      const RND=0.25;
+      let sd=minDist-RND;
+      const g=1-smoothstep((sd+soft)/(2*soft));
+
+      let r,gr,b;
+      if(g<.38){
+        const e=smoothstep(g/.38);
+        const c=mixRGB(WHITE,BOWL_RIM,e);
+        r=c[0];gr=c[1];b=c[2];
+      } else {
+        const e=smoothstep((g-.38)/.62);
+        const c=mixRGB(BOWL_RIM,BOWL_CORE,e);
+        r=c[0];gr=c[1];b=c[2];
+      }
+
+      const i4=(yi*W+xi)*4;
+      px[i4]=r;px[i4+1]=gr;px[i4+2]=b;px[i4+3]=255;
+    }
+  }
+  ctx2d.putImageData(imgData,0,0);
+}
+
+// ── Letter Reveal ─────────────────────────────────────────────────────────
+function splitEl(el){
+  const html = el.innerHTML;
+  // We'll work with the DOM nodes
+  el._chars=[];
+  function walk(node){
+    if(node.nodeType===3){
+      const txt=node.textContent;
+      if(!txt) return;
+      const frag=document.createDocumentFragment();
+      for(let i=0;i<txt.length;i++){
+        const s=document.createElement('span');
+        s.textContent=txt[i];
+        s.style.display='inline';
+        s._hl=false;
+        el._chars.push(s);
+        frag.appendChild(s);
+      }
+      node.parentNode.replaceChild(frag,node);
+    } else if(node.nodeType===1){
+      if(node.nodeName==='BR'){
+        return;
+      }
+      const isHl=node.classList&&node.classList.contains('hl');
+      const children=[...node.childNodes];
+      children.forEach(c=>{
+        if(c.nodeType===3){
+          const txt=c.textContent;
+          const frag=document.createDocumentFragment();
+          for(let i=0;i<txt.length;i++){
+            const s=document.createElement('span');
+            s.textContent=txt[i];
+            s.style.display='inline';
+            s._hl=isHl;
+            el._chars.push(s);
+            frag.appendChild(s);
+          }
+          c.parentNode.replaceChild(frag,c);
+        } else {
+          walk(c);
+        }
+      });
+    }
+  }
+  // Wrap words to prevent mid-word breaks
+  el.style.wordBreak='keep-all';
+  [...el.childNodes].forEach(c=>walk(c));
+}
+
+function paint(chars,p,spread,finalCol,accentCol,ghostCol){
+  const n=chars.length;
+  for(let i=0;i<n;i++){
+    const t=clamp01((p*(1+spread)-i/n)/spread);
+    let opacity,color,blur;
+    if(t===0){
+      opacity=0;color=ghostCol;blur=8;
+    } else if(t<.35){
+      const f=t/.35;
+      opacity=f;color=ghostCol;blur=lerp(8,1.5,f);
+    } else if(t<.7){
+      const f=(t-.35)/.35;
+      opacity=1;
+      // Interpolate ghost→accent colour
+      color=lerpColor(ghostCol,accentCol,smoothstep(f));
+      blur=lerp(1.5,0,f);
+    } else {
+      opacity=1;
+      const f=(t-.7)/.3;
+      color=lerpColor(accentCol,chars[i]._hl?HL_FINAL:finalCol,smoothstep(f));
+      blur=0;
+    }
+    chars[i].style.cssText=`display:inline;opacity:${opacity};color:${color};filter:${blur>0?`blur(${blur.toFixed(2)}px)`:'none'}`;
+  }
+}
+
+function hexToRgb(h){
+  h=h.replace('#','');
+  if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  const n=parseInt(h,16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function rgbToHex(r,g,b){
+  return '#'+[r,g,b].map(v=>{const x=Math.round(v).toString(16);return x.length===1?'0'+x:x}).join('');
+}
+function lerpColor(a,b,t){
+  const ca=hexToRgb(a),cb=hexToRgb(b);
+  return rgbToHex(lerp(ca[0],cb[0],t),lerp(ca[1],cb[1],t),lerp(ca[2],cb[2],t));
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+const h1El=document.getElementById('h1');
+splitEl(h1El);
+paint(h1El._chars,0,.35,FINAL_LIGHT,ACC_LIGHT,GHOST_LIGHT);
+
+// ── Intro animation ────────────────────────────────────────────────────────
+let introStart=null;
+const INTRO_DELAY=250;
+const INTRO_DUR=1600;
+const Q0TIP=.30,Q0HALF=.34,Q0SOFT=.22;
+let introPhase='waiting'; // waiting, running, done
+
+function introTick(ts){
+  if(introPhase==='waiting'){
+    if(!introStart) introStart=ts;
+    if(ts-introStart<INTRO_DELAY){
+      drawBowl(ts);
+      requestAnimationFrame(introTick);
+      return;
+    }
+    introPhase='running';
+    introStart=ts;
+  }
+  if(introPhase==='running'){
+    const elapsed=ts-introStart;
+    const rawT=elapsed/INTRO_DUR;
+    const t=smoothstep(clamp01(rawT));
+    // Directly set curXxx during intro
+    curTip=lerp(-.3,Q0TIP,t);
+    curHalf=lerp(.3,Q0HALF,t);
+    curSoft=lerp(.1,Q0SOFT,t);
+    tgtTip=curTip;tgtHalf=curHalf;tgtSoft=curSoft;
+
+    // h1 reveal time-based
+    const hT=clamp01(elapsed/1800);
+    paint(h1El._chars,hT,.35,FINAL_LIGHT,ACC_LIGHT,GHOST_LIGHT);
+
+    drawBowl(ts);
+    if(rawT<1){
+      requestAnimationFrame(introTick);
+    } else {
+      introPhase='done';
+      startMainLoop();
+    }
+  }
+}
+
+// ── Main RAF loop ──────────────────────────────────────────────────────────
+let mainLoopRunning=false;
+function startMainLoop(){
+  if(mainLoopRunning) return;
+  mainLoopRunning=true;
+  function frame(ts){
+    // Idle drift
+    const drift_tip  = Math.sin(ts*.00033+1.3)*.02;
+    const drift_half = Math.sin(ts*.0005)*.015;
+    const q=window.scrollY/window.innerHeight;
+    let baseTip =tableAt(q,STIP)+drift_tip;
+    let baseHalf=tableAt(q,SHLF)+drift_half;
+    let baseSoft=tableAt(q,SSFT);
+    // Inertia
+    curTip  += (baseTip-curTip)*.12;
+    curHalf += (baseHalf-curHalf)*.12;
+    curSoft += (baseSoft-curSoft)*.12;
+    drawBowl(ts);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ── First frame: add body.ready ────────────────────────────────────────────
+requestAnimationFrame(ts=>{
+  document.body.classList.add('ready');
+  requestAnimationFrame(introTick);
+});
+
+// ── Scroll handler ─────────────────────────────────────────────────────────
+const nav=document.getElementById('nav');
+
+function onScroll(){
+  const sy=window.scrollY;
+  const ih=window.innerHeight;
+  const q=sy/ih;
+
+  // Nav CTA
+  if(q>.5) nav.classList.add('on');
+  else nav.classList.remove('on');
+}
+
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+onScroll();
+
+// ── Before/After slider ───────────────────────────────────────────────────
+(function(){
+  const wrap=document.getElementById('slider');
+  const after=document.getElementById('sliderAfter');
+  const handle=document.getElementById('sliderHandle');
+  if(!wrap) return;
+  let dragging=false;
+
+  function setPct(x){
+    const r=wrap.getBoundingClientRect();
+    const pct=Math.min(Math.max((x-r.left)/r.width*100,2),98);
+    after.style.clipPath=`inset(0 ${100-pct}% 0 0)`;
+    handle.style.left=pct+'%';
+  }
+
+  wrap.addEventListener('mousedown',e=>{dragging=true;setPct(e.clientX);e.preventDefault()});
+  window.addEventListener('mousemove',e=>{if(dragging) setPct(e.clientX)});
+  window.addEventListener('mouseup',()=>dragging=false);
+  wrap.addEventListener('touchstart',e=>{dragging=true;setPct(e.touches[0].clientX)},{passive:true});
+  window.addEventListener('touchmove',e=>{if(dragging) setPct(e.touches[0].clientX)},{passive:true});
+  window.addEventListener('touchend',()=>dragging=false);
+})();
+
+})();
+
+function openModal(){
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.querySelectorAll('.dienst-opt').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('dienstNext').classList.remove('active');
+  goStep(1);
+}
+function closeModal(e){
+  if(e && e.target!==document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function goStep(n){
+  if(n===2){
+    const names=[...document.querySelectorAll('.dienst-opt.sel')].map(b=>b.textContent.trim());
+    document.getElementById('selectedBadge').textContent=names.join(', ');
+  }
+  document.getElementById('modalSlides').style.transform=n===2?'translateX(-100%)':'translateX(0)';
+}
+function toggleDienst(el){
+  el.classList.toggle('sel');
+  const anySelected=document.querySelectorAll('.dienst-opt.sel').length>0;
+  document.getElementById('dienstNext').classList.toggle('active',anySelected);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal()});
+
+// ── Scroll reveal ──────────────────────────────────────────────────────────
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+</script>
+</body>
+</html>
