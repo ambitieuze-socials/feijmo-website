@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Feijmo Schoonmaakdiensten — Fris, Flexibel en Fijn</title>
+<title>Feijmo Schoonmaakdiensten | Zakelijke schoonmaak in Beuningen en omstreken</title>
+<meta name="description" content="Feijmo verzorgt de schoonmaak van kantoren, praktijken, scholen en restaurants in Beuningen en omstreken. Persoonlijk contact en een betrokken team.">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-feijmo.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/favicon-feijmo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +21,9 @@ html{scroll-behavior:smooth}
   --panel:#0e1f3d;
   --panel-line:rgba(255,255,255,.12);
   --gut:clamp(20px,5.7vw,82px);
+  --t-h2:clamp(28px,3.2vw,46px); /* sectietitels */
+  --t-body:clamp(15px,1.1vw,16px); /* lopende tekst */
+  --sec:clamp(84px,13vh,160px); /* ruimte boven en onder secties */
   --ease:cubic-bezier(.22,.7,.2,1);
 }
 html,body{background:#fff;-webkit-font-smoothing:antialiased;font-family:'Inter Tight',system-ui,sans-serif}
@@ -68,6 +72,8 @@ main{position:relative;z-index:1}
 .navcta .lbl{opacity:0;transition:opacity .4s .45s}
 .nav.on .navcta .lbl{opacity:1}
 
+.nav-toggle,.nav-offer{display:none}
+
 /* Button */
 .btn{
   position:relative;display:inline-flex;align-items:center;
@@ -103,43 +109,17 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
 .reveal.vis{opacity:1;transform:none}
 
 /* Hero */
-.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.6vh,44px);padding:90px var(--gut) 40px;text-align:center}
 #h1{
-  position:absolute;left:var(--gut);top:21.5vh;
   font-size:clamp(34px,4.65vw,70px);font-weight:400;
   line-height:1.03;letter-spacing:-.035em;white-space:nowrap;
   color:var(--ink);
 }
 #h1 .hl{color:var(--accent)}
-.trust{
-  position:absolute;left:var(--gut);top:58vh;
-  font-size:clamp(15px,1.28vw,19px);letter-spacing:-.015em;color:var(--ink-2);
-  --d:1.15s;
-}
-.hero-ctas{position:absolute;left:var(--gut);bottom:7.5vh;display:flex;align-items:center;gap:14px}
+.hero-intro{margin:clamp(20px,3.4vh,32px) auto 0;max-width:33em;font-size:clamp(15px,1.22vw,18px);line-height:1.55;letter-spacing:-.01em;color:var(--ink-2)}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
 .btn-ghost{display:inline-flex;align-items:center;height:62px;padding:0 28px;border-radius:999px;border:1.5px solid rgba(11,29,58,.2);background:transparent;color:var(--ink);font-size:17px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;font-family:inherit;transition:border-color .2s,opacity .2s}
 .btn-ghost:hover{border-color:rgba(11,29,58,.5)}
-
-/* Logo grid */
-.logos{
-  position:absolute;right:0;width:50%;top:55vh;bottom:0;
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;
-}
-.logo-cell{
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;
-  color:#3e4d68;font-size:11.5px;font-weight:600;letter-spacing:.03em;
-  position:relative;
-}
-.logo-cell::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
-  background:linear-gradient(to bottom,rgba(11,29,58,.08),rgba(11,29,58,.05));
-}
-.logo-cell:nth-child(n+5)::after{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:rgba(11,29,58,.06);
-}
-.logo-cell .lmark{display:flex;align-items:center;justify-content:center}
-
 
 /* Dark split */
 .split{
@@ -177,27 +157,27 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
 }
 
 /* Services section */
-.services{background:#fff;padding:clamp(60px,8vh,120px) var(--gut)}
+.services{background:#fff;padding:var(--sec) var(--gut)}
 .services-head,.cards{max-width:1200px;margin-left:auto;margin-right:auto}
 .services-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:clamp(32px,5vh,64px)}
 .services-head-left{}
-.services-eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--dot);text-transform:uppercase;margin-bottom:16px}
+.services-eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;color:#5a6a85;text-transform:uppercase;margin-bottom:16px}
 .services-eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--dot)}
-.services-h2{font-size:clamp(28px,3.5vw,52px);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
-.services-h2 span{color:var(--dot)}
-.services-cta-top{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);opacity:.6;cursor:pointer;white-space:nowrap;margin-top:8px;transition:opacity .2s}
-.services-cta-top:hover{opacity:1}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sec-h2{font-size:var(--t-h2);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:0 0 24px}
+.sec-h2 em{font-style:normal;position:relative;display:inline-block}
+.sec-h2 em::after{content:'';position:absolute;left:0;bottom:-.14em;width:100%;height:3px;background:var(--dot);border-radius:2px}
+.sec-text{font-size:var(--t-body);line-height:1.6;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{background:var(--panel);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card-img{height:220px;position:relative;overflow:hidden}
+.card-img{height:300px;position:relative;overflow:hidden}
 .card-img-inner{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s var(--ease)}
 .card:hover .card-img-inner{transform:scale(1.04)}
 .card-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,31,61,.1) 30%,rgba(14,31,61,.85))}
 .card-img-title{position:absolute;bottom:16px;left:20px;right:20px;font-size:clamp(16px,1.4vw,20px);font-weight:700;color:#fff;letter-spacing:-.02em}
 .card-body{padding:20px 20px 0;flex:1;display:flex;flex-direction:column}
-.card-desc{font-size:clamp(13px,1vw,15px);line-height:1.5;color:rgba(255,255,255,.55);margin-bottom:18px}
+.card-desc{font-size:var(--t-body);line-height:1.6;color:rgba(255,255,255,.8);margin-bottom:18px}
 .card-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;flex:1}
-.card-features li{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.75)}
+.card-features li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.8)}
 .card-features li::before{content:'';width:20px;height:20px;border-radius:6px;background:rgba(77,184,245,.15);border:1px solid rgba(77,184,245,.3);flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 6l3 3 4-5' stroke='%234db8f5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
 .card-actions{display:grid;grid-template-columns:1fr auto;gap:8px;padding:16px 20px}
 .card-btn-main{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:10px;background:var(--dot);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:opacity .2s}
@@ -205,59 +185,87 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
 .card-btn-sec{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .2s}
 .card-btn-sec:hover{border-color:rgba(255,255,255,.5)}
 
+/* Fris, flexibel, fijn */
+.usp{padding:clamp(60px,9vh,110px) var(--gut)}
+.usps{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.usp-card{background:#fff;border-radius:16px;padding:clamp(26px,2.6vw,38px);box-shadow:0 2px 16px rgba(11,29,58,.06)}
+.usp-icon{display:block;width:76px;height:76px;margin-bottom:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.usp-icon .a{stroke:var(--dot)}
+.usp-card h2{font-size:clamp(22px,1.9vw,28px);font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px}
+.usp-card p{font-size:var(--t-body);line-height:1.6;color:var(--ink-2)}
+
 /* Werkwijze */
-.werkwijze{background:transparent;padding:clamp(100px,14vh,160px) var(--gut) clamp(60px,8vh,110px)}
+.werkwijze{background:#dbeef9;padding:var(--sec) var(--gut)}
 .werkwijze-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center}
 .slider-wrap{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;cursor:col-resize;user-select:none;touch-action:none}
-.slider-before,.slider-after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.slider-before,.slider-after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% 50%;display:block;pointer-events:none}
 .slider-after{clip-path:inset(0 50% 0 0)}
 .slider-label{position:absolute;top:16px;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
 .slider-label-voor{left:16px;background:rgba(255,255,255,.9);color:var(--ink)}
 .slider-label-na{right:16px;background:var(--dot);color:var(--ink)}
 .slider-handle{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:3px;background:#fff;pointer-events:none}
 .slider-handle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(11,29,58,.25);display:flex;align-items:center;justify-content:center;background-image:url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 5l-4 4 4 4M12 5l4 4-4 4' stroke='%230b1d3a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
-.werkwijze-text .services-eyebrow{color:var(--ink);opacity:.7}
-.werkwijze-h2{font-size:clamp(24px,2.8vw,42px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:12px 0 20px}
-.werkwijze-h2 span{color:var(--ink)}
 .werkwijze-steps{display:flex;flex-direction:column;gap:20px;margin-top:28px}
 .step{display:flex;gap:16px;align-items:flex-start}
 .step-num{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.75);border:1.5px solid rgba(11,29,58,.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink);flex-shrink:0}
-.step-text h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
-.step-text p{font-size:13.5px;line-height:1.55;color:var(--ink);opacity:.75}
+.step-text h4{font-size:clamp(16px,1.2vw,17px);font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+.step-text p{font-size:var(--t-body);line-height:1.6;color:var(--ink-2)}
 
 /* Over ons */
-.about{background:#dbeef9;padding:clamp(60px,8vh,110px) var(--gut)}
-.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
-.about-h2{font-size:clamp(26px,3vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:12px 0 20px}
-.about-h2 em{font-style:normal;color:var(--ink);position:relative;display:inline-block}
-.about-h2 em::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--dot);border-radius:2px}
-.about-lead{font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:var(--ink);opacity:.8;margin-bottom:14px}
-.about-body{font-size:clamp(13px,1vw,15px);line-height:1.65;color:var(--ink);opacity:.6;margin-bottom:32px}
+.about{background:#dbeef9;padding:var(--sec) var(--gut)}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.about .sec-text{margin-bottom:14px}
+.about-photo{display:block;width:100%;height:auto;border-radius:20px}
 .about-cta{background:var(--ink)}
-.about-right{display:flex;flex-direction:column;gap:12px;padding-top:0}
-.pillar{
-  background:#fff;border-radius:16px;padding:20px 22px;
-  border:1px solid rgba(11,29,58,.07);
-  display:flex;gap:18px;align-items:center;
-  box-shadow:0 2px 16px rgba(11,29,58,.06);
-  transition:box-shadow .25s,transform .25s;
-}
-.pillar:hover{box-shadow:0 8px 28px rgba(11,29,58,.12);transform:translateY(-2px)}
-.pillar-icon{
-  width:52px;height:52px;border-radius:14px;flex-shrink:0;
-  background:var(--ink);
-  display:flex;align-items:center;justify-content:center;
-}
-.pillar-body{}
-.pillar h3{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
-.pillar p{font-size:14px;line-height:1.5;color:var(--ink);opacity:.6}
+
+/* Vacature */
+.modal.modal-info.wide{max-width:960px}
+.job-inner{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,48px);align-items:center;padding:clamp(28px,4vw,48px)}
+.job-text{font-size:var(--t-body);line-height:1.6;color:var(--ink-2);margin:18px 0 14px}
+.job-sub{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-top:24px}
+.job-sub+.job-text{margin:6px 0 30px}
+.job-card{background:var(--panel);border-radius:20px;padding:clamp(26px,3vw,40px);color:#fff}
+.job-card h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:20px}
+.job-card .card-features{gap:14px;margin-bottom:0}
+.job-card .card-features li{align-items:flex-start;font-size:14px;line-height:1.5}
+.modal.modal-job{max-width:580px}
+.modal-job .modal-sub{opacity:.7}
+.modal-job textarea,.contact-card textarea{font-family:inherit;font-size:14px;color:var(--ink);border:1.5px solid rgba(11,29,58,.13);border-radius:10px;padding:11px 14px;outline:none;resize:none;background:#fff}
+.modal-job textarea:focus,.contact-card textarea:focus{border-color:var(--dot)}
+.modal-note{font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.modal.modal-info{max-width:560px;padding:0}
+.modal-info .modal-close{background:#fff}
+.info-img{height:200px;background-size:cover;background-position:center}
+.info-body{padding:28px 32px 32px}
+.info-body .modal-title{margin-bottom:14px}
+.info-body p{font-size:var(--t-body);line-height:1.6;color:var(--ink-2);margin-bottom:12px}
+.info-body .modal-submit{width:100%;margin-top:12px}
+.cv-note{display:flex;gap:12px;align-items:center;background:#dbeef9;border:1.5px solid var(--dot);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.cv-note svg{flex-shrink:0}
+.cv-note p{font-size:15px;line-height:1.45}
+.cv-note strong{display:block;font-weight:700}
+#jobStatus:empty{display:none}
+#jobStatus{font-size:14px;font-weight:600}
+.modal-note a{text-decoration:underline}
 
 /* Footer */
-.footer{background:var(--ink);color:#fff;padding:clamp(48px,6vh,80px) var(--gut) 0}
+.contact{background:#fff;padding:var(--sec) var(--gut)}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:32px}
+.contact-item{display:inline-flex;align-items:center;gap:16px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.contact-item small{display:block;font-size:13px;font-weight:500;letter-spacing:0;opacity:.65;margin-bottom:2px}
+.contact-item:hover .contact-icon{background:var(--ink-2)}
+.contact-icon{width:48px;height:48px;border-radius:14px;flex-shrink:0;background:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.contact-card{background:#dbeef9;border-radius:20px;padding:clamp(24px,3vw,40px)}
+.contact-card .form-status{background:#fff}
+.contact-card .form-status.err{background:#fde8e6}
+.contact-card h3{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:20px}
+.footer{background:var(--ink);color:#fff;padding:clamp(48px,6vh,80px) var(--gut) 72px}
 .footer-inner{max-width:1200px;margin:0 auto}
-.footer-top{display:grid;grid-template-columns:220px 1fr;gap:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vh,64px);border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-top{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vh,64px);border-bottom:1px solid rgba(255,255,255,.1)}
 .footer-brand{}
-.footer-tagline{font-size:13px;opacity:.45;margin-top:12px;letter-spacing:.01em}
+.footer-tagline{font-size:15px;font-weight:600;margin-top:18px}
+.footer-about{font-size:14px;line-height:1.6;opacity:.7;margin-top:8px;max-width:36em}
 .footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .footer-col h4{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.4;margin-bottom:16px}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -295,18 +303,17 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
   position:relative;
   transform:translateY(16px) scale(.98);
   transition:transform .35s var(--ease);
-  height:min(520px,88vh);
-  display:flex;flex-direction:column;
-  overflow:hidden;
+  max-height:92vh;
+  overflow-x:hidden;overflow-y:auto;
 }
 .modal-overlay.open .modal{transform:none}
 .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(11,29,58,.07);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
 /* Slide wrapper */
-.modal-slides-wrap{overflow:hidden;flex:1;display:flex;flex-direction:column}
+.modal-slides-wrap{overflow:hidden}
 .modal-slides{display:flex;transition:transform .4s var(--ease);flex:1}
-.modal-slide{min-width:100%;flex-shrink:0;display:flex;flex-direction:column}
-.modal-slide .modal-form{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding-bottom:4px}
-.modal-slide>.modal-submit{margin-top:12px;flex-shrink:0}
+.modal-slide{width:100%;min-width:0;flex-shrink:0;display:flex;flex-direction:column}
+.modal-slide .modal-form{flex:1;display:flex;flex-direction:column;padding-bottom:4px}
+.modal-slide>.modal-submit{margin-top:16px;flex-shrink:0}
 /* Typography */
 .modal-eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dot);margin-bottom:10px}
 .modal-title{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px;line-height:1.15}
@@ -347,6 +354,11 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
   transition:opacity .2s;
 }
 .modal-submit:hover{opacity:.85}
+.modal-submit:disabled{opacity:.5;cursor:default}
+.form-status{font-size:14px;font-weight:600;line-height:1.45;color:var(--ink);background:#dbeef9;border-radius:12px;padding:12px 16px;margin-top:14px}
+.form-status:empty{display:none}
+.modal-slide.sent>:not(.modal-title):not(.form-status){display:none}
+.form-status.err{background:#fde8e6;color:#8a1c12}
 .dienst-next{
   display:flex;align-items:center;justify-content:center;gap:8px;
   height:50px;border-radius:999px;border:none;
@@ -359,20 +371,38 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
 .dienst-next.active{opacity:1;pointer-events:all}
 
 /* Responsive */
+@media(max-width:1050px){.nav-links{gap:16px}}
+@media(max-width:960px){
+  .nav-toggle{display:block;position:relative;width:44px;height:44px;margin-left:6px;border:none;border-radius:50%;background:rgba(11,29,58,.06);cursor:pointer;flex-shrink:0}
+  .nav-toggle span{position:absolute;left:13px;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease)}
+  .nav-toggle span:first-child{top:17px}
+  .nav-toggle span:last-child{top:25px}
+  .nav.open .nav-toggle span:first-child{transform:translateY(4px) rotate(45deg)}
+  .nav.open .nav-toggle span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .nav-links{
+    top:calc(100% + 10px);left:0;right:0;transform:translateY(-8px);
+    flex-direction:column;gap:0;padding:12px 22px 20px;
+    max-height:calc(100vh - 100px);overflow-y:auto;
+    background:#fff;border-radius:20px;box-shadow:0 18px 44px -14px rgba(11,29,58,.35);
+    opacity:0;visibility:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;
+  }
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{display:block;padding:14px 0;font-size:17px;border-bottom:1px solid rgba(11,29,58,.08)}
+  .nav-offer{display:block;margin-top:18px}
+  .nav-offer .modal-submit{width:100%;margin:0}
+}
 @media(max-width:820px){
-  .nav-links{display:none}
   .nav{height:54px;top:12px}
   .navcta{margin-left:-38px}
   .nav.on .navcta{margin-left:8px}
   .nav-login{padding:0 6px}
-  #h1{top:17vh;font-size:7.4vw;white-space:normal;max-width:80vw}
-  .trust{top:44vh}
-  .logos{width:100%;top:50vh;bottom:18vh;grid-template-columns:repeat(3,1fr)}
-  .logo-cell{font-size:10px}
-  .hero-cta{bottom:6vh}
+  #h1{font-size:7.4vw;white-space:normal}
+  .usps{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .werkwijze-inner{grid-template-columns:1fr}
-  .about-inner{grid-template-columns:1fr}
+  .werkwijze{padding-bottom:65px}
+  .about{padding-top:65px}
+  .about-inner,.job-inner,.contact-inner{grid-template-columns:1fr}
   .footer-top{grid-template-columns:1fr}
   .footer-cols{grid-template-columns:1fr 1fr}
   #h2{padding:16vh 0 0 6vw}
@@ -381,11 +411,12 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
   .form-row{grid-template-columns:1fr}
 }
 @media(max-width:600px){
+  .nav{padding-right:5px}
+  .navcta{display:none} /* offerteknop staat in het menu en zweeft rechtsonder */
   .modal-overlay{padding:0;align-items:flex-end}
   .modal{
     border-radius:20px 20px 0 0;
     max-width:100%;
-    height:82vh;
     transform:translateY(40px) scale(1);
   }
   .modal-overlay.open .modal{transform:none}
@@ -401,12 +432,13 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
   <div class="nav-brand">
     <img src="img/Feijmo Schoonmaakdiensten-logo.png" alt="Feijmo" style="height:54px;width:auto;display:block">
   </div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="#diensten">Diensten</a></li>
     <li><a href="#werkwijze">Werkwijze</a></li>
     <li><a href="#over-ons">Over ons</a></li>
-    <li><a href="#over-ons">Referenties</a></li>
+    <li><a href="#vacature" onclick="openInfo('vacature');return false">Vacature</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="nav-offer"><button class="modal-submit" type="button" onclick="openModal()">Vrijblijvende offerte</button></li>
   </ul>
   <div class="nav-right">
 <div class="navcta">
@@ -419,13 +451,16 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
         </span>
       </button>
     </div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   </div>
 </header>
 
 <main>
   <section class="hero" id="hero">
-    <h1 id="h1">Wij zijn <span class="hl">Feijmo</span>, uw schoonmaakpartner<br>voor woning en bedrijf</h1>
-    <p class="trust fade-up" style="--d:1.15s">Klanten in Beuningen en omstreken vertrouwen op Feijmo</p>
+    <div class="hero-text">
+      <h1 id="h1">Wij zijn <span class="hl">Feijmo</span>, uw schoonmaakpartner<br>in Beuningen en omstreken</h1>
+      <p class="hero-intro fade-up" style="--d:1.15s">Van kantoor en praktijk tot school en woning: met ons betrokken team maken wij gewoon goed schoon. U krijgt persoonlijk contact, duidelijke afspraken en oog voor de lastige hoekjes en randjes.</p>
+    </div>
     <div class="hero-ctas fade-up" style="--d:1.3s">
       <button class="btn lg" onclick="openModal()">
         Vrijblijvende offerte
@@ -435,111 +470,42 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
           </svg>
         </span>
       </button>
-      <button class="btn-ghost lg">Bekijk onze diensten</button>
-    </div>
-    <div class="logos" id="logos">
-      <!-- Woningschoonmaak -->
-      <div class="logo-cell fade-up" style="--d:1.25s">
-        <div class="lmark">
-          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-            <path d="M11 2L3 8v10h16V8L11 2Z" stroke="#3e4d68" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
-            <rect x="8" y="12" width="6" height="6" rx="1" stroke="#3e4d68" stroke-width="1.4" fill="none"/>
-          </svg>
-        </div>
-        <span class="logo-text">Woningschoonmaak</span>
-      </div>
-      <!-- Zakelijke schoonmaak -->
-      <div class="logo-cell fade-up" style="--d:1.32s">
-        <div class="lmark">
-          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-            <rect x="2" y="3" width="18" height="14" rx="1.5" stroke="#3e4d68" stroke-width="1.6" fill="none"/>
-            <path d="M7 8h8M7 12h5" stroke="#3e4d68" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <span class="logo-text">Zakelijke schoonmaak</span>
-      </div>
-      <!-- Glazenwassen -->
-      <div class="logo-cell fade-up" style="--d:1.39s">
-        <div class="lmark">
-          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-            <rect x="3" y="2" width="16" height="16" rx="1.5" stroke="#3e4d68" stroke-width="1.6" fill="none"/>
-            <path d="M7 6l8 8M11 5l6 6" stroke="#3e4d68" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
-          </svg>
-        </div>
-        <span class="logo-text">Glazenwassen</span>
-      </div>
-      <!-- Vloeronderhoud -->
-      <div class="logo-cell fade-up" style="--d:1.42s">
-        <div class="lmark">
-          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-            <path d="M2 15h18" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M11 14V5" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M6 9h10" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M6 9l2.5-4h7L18 9" stroke="#3e4d68" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
-          </svg>
-        </div>
-        <span class="logo-text">Vloeronderhoud</span>
-      </div>
-      <!-- Opleverschoonmaak -->
-      <div class="logo-cell fade-up" style="--d:1.49s">
-        <div class="lmark">
-          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-            <rect x="3" y="3" width="16" height="14" rx="1.5" stroke="#3e4d68" stroke-width="1.6" fill="none"/>
-            <path d="M7 10l3 3 5-5" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <span class="logo-text">Opleverschoonmaak</span>
-      </div>
-      <!-- Periodiek onderhoud -->
-      <div class="logo-cell fade-up" style="--d:1.56s">
-        <div class="lmark">
-          <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-            <path d="M11 4a7 7 0 1 1-6 3.5" stroke="#3e4d68" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-            <path d="M5 4l1 3.5L9.5 6" stroke="#3e4d68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          </svg>
-        </div>
-        <span class="logo-text">Periodiek onderhoud</span>
-      </div>
+      <button class="btn-ghost lg" onclick="document.getElementById('diensten').scrollIntoView()">Bekijk onze diensten</button>
     </div>
   </section>
 
-  <!-- Werkwijze -->
-  <section class="werkwijze" id="werkwijze">
-    <div class="werkwijze-inner">
-      <div class="slider-wrap reveal" id="slider">
-        <img class="slider-before" src="img/after.png" alt="Na">
-        <img class="slider-after" id="sliderAfter" src="img/before-foto.png" alt="Voor">
-        <span class="slider-label slider-label-voor">VOOR</span>
-        <span class="slider-label slider-label-na">NA</span>
-        <div class="slider-handle" id="sliderHandle"></div>
+  <!-- Fris, flexibel, fijn -->
+  <section class="usp" aria-label="Waarom Feijmo">
+    <div class="usps">
+      <div class="usp-card reveal">
+        <svg class="usp-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="a" d="M23 17a7 7 0 0 1 9-9 8 8 0 0 1 15 3 7 7 0 0 1 3 13 6 6 0 0 1-7 6"/>
+          <circle class="a" cx="55" cy="36" r="3.5"/><circle class="a" cx="48" cy="47" r="2.5"/>
+          <path d="M8 27 14 22l5 6-1-8c6-3 13-4 20-3l-5 21-7 2.500z"/>
+          <path d="m26 40.500 7-2.500 7 19-7 2.500zM28 46l7-2.500"/>
+        </svg>
+        <h2>Fris</h2>
+        <p>Wij zijn een jong, dynamisch en modern bedrijf met een unieke kijk op schoonmaakdiensten en alles dat daar bij hoort.</p>
       </div>
-      <div class="werkwijze-text">
-        <div class="services-eyebrow reveal" style="color:var(--ink);opacity:.5;margin-bottom:12px">Onze werkwijze</div>
-        <h2 class="werkwijze-h2 reveal" style="--rv-d:.1s">Zo netjes gaan<br>wij <span>te werk</span></h2>
-        <p class="reveal" style="font-size:clamp(14px,1.1vw,16px);line-height:1.65;color:var(--ink);opacity:.65;--rv-d:.2s">Resultaat dat maanden standhoudt. Wij werken met de juiste middelen, in de juiste volgorde — grondig, betrouwbaar en met oog voor detail.</p>
-        <div class="werkwijze-steps">
-          <div class="step reveal" style="--rv-d:.3s">
-            <div class="step-num">1</div>
-            <div class="step-text">
-              <h4>Inspectie & voorbereiding</h4>
-              <p>We beoordelen de situatie ter plaatse en kiezen de beste aanpak voor uw specifieke situatie.</p>
-            </div>
-          </div>
-          <div class="step reveal" style="--rv-d:.4s">
-            <div class="step-num">2</div>
-            <div class="step-text">
-              <h4>Professionele uitvoering</h4>
-              <p>Ons ervaren team werkt systematisch en efficiënt. We houden u op de hoogte van voortgang.</p>
-            </div>
-          </div>
-          <div class="step reveal" style="--rv-d:.5s">
-            <div class="step-num">3</div>
-            <div class="step-text">
-              <h4>Controle & oplevering</h4>
-              <p>Na afloop controleren we het resultaat samen met u. Pas als u tevreden bent, zijn wij klaar.</p>
-            </div>
-          </div>
-        </div>
+      <div class="usp-card reveal" style="--rv-d:.1s">
+        <svg class="usp-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="a" d="M36 15a6 6 0 0 0-7 8 7 7 0 0 0-2 12 6 6 0 0 0 3 10 6 6 0 0 0 6 5"/>
+          <circle class="a" cx="24" cy="54" r="3.500"/>
+          <path d="M36 8h5v48h-5zM41 12h12a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H41"/>
+          <path d="M26 21h-9a3 3 0 0 1-2-5l-7-4c-3 4-4 8-4 13a7 7 0 0 1 0 14c0 5 1 9 4 13l7-4a3 3 0 0 1 2-5h10"/>
+        </svg>
+        <h2>Flexibel</h2>
+        <p>We zijn gespecialiseerd in zakelijke schoonmaak, van kantoor en praktijk tot school en restaurant. We werken op momenten die u uitkomen. Ook voor particuliere schoonmaak kunt u bij ons terecht.</p>
+      </div>
+      <div class="usp-card reveal" style="--rv-d:.2s">
+        <svg class="usp-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="a" d="M37 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7zM26 18c.8 4 2 5 6 6-4 1-5.200 2-6 6-.8-4-2-5-6-6 4-1 5.200-2 6-6z"/>
+          <path d="m19 48 33-33 4 4-33 33z"/>
+          <path d="m21 46-13-13a3 3 0 0 1 0-4l3-3a3 3 0 0 1 4 0l13 13M12 32l9 9"/>
+          <path d="M54 21c3 6 1 11-4 16-4 4-10 6-15 3M54 32l7 7-20 21-11-14"/>
+        </svg>
+        <h2>Fijn</h2>
+        <p>Het is fijn werken met ons team. Onze mensen zitten lekker in hun vel en voelen zich prettig en gewaardeerd. En dat zie je terug in het werk dat ze leveren en het contact dat ze met u als klant hebben!</p>
       </div>
     </div>
   </section>
@@ -548,21 +514,41 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
     <div class="services-head reveal">
       <div class="services-head-left">
         <div class="services-eyebrow">Onze diensten</div>
-        <h2 class="services-h2">Schoonmaak met<br><span>vakmanschap</span></h2>
+        <h2 class="sec-h2" style="margin:0">Wij maken<br><em>gewoon goed schoon</em></h2>
       </div>
-      <a class="services-cta-top" href="#">Offerte aanvragen &nbsp;↗</a>
     </div>
     <div class="cards">
 
       <!-- Card 1 -->
       <div class="card reveal" style="--rv-d:.1s">
         <div class="card-img">
-          <div class="card-img-inner" style="background-image:url('img/woningschoonmaak.png')"></div>
+          <div class="card-img-inner" style="background-image:url('img/specialschoonmaak.png')"></div>
           <div class="card-img-overlay"></div>
-          <div class="card-img-title">Woningschoonmaak</div>
+          <div class="card-img-title">Zakelijke schoonmaak</div>
         </div>
         <div class="card-body">
-          <p class="card-desc">Professionele schoonmaak voor uw woning. Grondig, betrouwbaar en naar uw wens ingepland.</p>
+          <p class="card-desc">Een schone werkplek voor uw medewerkers, klanten en bezoekers. Op vaste momenten die bij u passen.</p>
+          <ul class="card-features">
+            <li>Kantoren en praktijken</li>
+            <li>Scholen en restaurants</li>
+            <li>Dagelijks, wekelijks of op maat</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn-main" onclick="openInfo('zakelijk')">Meer info &nbsp;→</button>
+          <button class="card-btn-sec" onclick="openModal('Zakelijke schoonmaak')">Offerte &nbsp;↗</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card reveal" style="--rv-d:.2s">
+        <div class="card-img">
+          <div class="card-img-inner" style="background-image:url('img/woningschoonmaak.png')"></div>
+          <div class="card-img-overlay"></div>
+          <div class="card-img-title">Particuliere schoonmaak</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Ook bij particulieren thuis maken we schoon, met dezelfde zorg als bij onze zakelijke klanten.</p>
           <ul class="card-features">
             <li>Reguliere schoonmaak</li>
             <li>Lenteschoonmaak</li>
@@ -570,53 +556,52 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
           </ul>
         </div>
         <div class="card-actions">
-          <button class="card-btn-main">Meer info &nbsp;→</button>
-          <button class="card-btn-sec">Offerte &nbsp;↗</button>
+          <button class="card-btn-main" onclick="openInfo('particulier')">Meer info &nbsp;→</button>
+          <button class="card-btn-sec" onclick="openModal('Particuliere schoonmaak')">Offerte &nbsp;↗</button>
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="card reveal" style="--rv-d:.2s">
-        <div class="card-img">
-          <div class="card-img-inner" style="background-image:url('img/zakelijkschoonmaak.png')"></div>
-          <div class="card-img-overlay"></div>
-          <div class="card-img-title">Zakelijke schoonmaak</div>
-        </div>
-        <div class="card-body">
-          <p class="card-desc">Schone werkplek voor uw medewerkers en klanten. Flexibel ingepland, professioneel uitgevoerd.</p>
-          <ul class="card-features">
-            <li>Kantoorschoonmaak</li>
-            <li>Zorglocaties</li>
-            <li>Periodiek onderhoud</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <button class="card-btn-main">Meer info &nbsp;→</button>
-          <button class="card-btn-sec">Offerte &nbsp;↗</button>
+    </div>
+  </section>
+
+  <!-- Werkwijze -->
+  <section class="werkwijze" id="werkwijze">
+    <div class="werkwijze-inner">
+      <div class="slider-wrap reveal" id="slider">
+        <img class="slider-before" src="img/kantoor-na.jpg" alt="Kantoorwerkplek na de schoonmaak">
+        <img class="slider-after" id="sliderAfter" src="img/kantoor-voor.jpg" alt="Kantoorwerkplek voor de schoonmaak">
+        <span class="slider-label slider-label-voor">VOOR</span>
+        <span class="slider-label slider-label-na">NA</span>
+        <div class="slider-handle" id="sliderHandle"></div>
+      </div>
+      <div class="werkwijze-text">
+        <div class="services-eyebrow reveal">Onze werkwijze</div>
+        <h2 class="sec-h2 reveal" style="--rv-d:.1s">Zo netjes gaan<br>wij <em>te werk</em></h2>
+        <p class="sec-text reveal" style="--rv-d:.2s">Geen standaard rondje met de stofdoek. Of het nu gaat om een kantoor, praktijk, school, restaurant of woning: wij kijken goed naar de ruimte en naar uw wensen. We maken duidelijke afspraken en nemen ook de lastige hoekjes en randjes mee.</p>
+        <div class="werkwijze-steps">
+          <div class="step reveal" style="--rv-d:.3s">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <h4>Kennismaken en rondlopen</h4>
+              <p>We komen langs, bekijken de ruimtes en bespreken wat er nodig is en wanneer het u uitkomt.</p>
+            </div>
+          </div>
+          <div class="step reveal" style="--rv-d:.4s">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <h4>Grondig schoonmaken</h4>
+              <p>Ons team gaat zorgvuldig aan de slag en werkt volgens de gemaakte afspraken.</p>
+            </div>
+          </div>
+          <div class="step reveal" style="--rv-d:.5s">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <h4>Structureel schoon</h4>
+              <p>Wij komen graag structureel bij u schoonmaken: dagelijks, wekelijks of op maat. Zo blijft het schoon en houden we goed contact.</p>
+            </div>
+          </div>
         </div>
       </div>
-
-      <!-- Card 3 -->
-      <div class="card reveal" style="--rv-d:.3s">
-        <div class="card-img">
-          <div class="card-img-inner" style="background-image:url('img/specialschoonmaak.png')"></div>
-          <div class="card-img-overlay"></div>
-          <div class="card-img-title">Specialistisch onderhoud</div>
-        </div>
-        <div class="card-body">
-          <p class="card-desc">Van glazenwassen tot vloeronderhoud en bouwschoonmaak. Specialist op elk vlak.</p>
-          <ul class="card-features">
-            <li>Glazenwassen</li>
-            <li>Vloeronderhoud</li>
-            <li>Bouwschoonmaak</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <button class="card-btn-main">Meer info &nbsp;→</button>
-          <button class="card-btn-sec">Offerte &nbsp;↗</button>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -624,10 +609,10 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
   <section class="about" id="over-ons">
     <div class="about-inner">
       <div class="about-left">
-        <div class="services-eyebrow reveal" style="color:var(--ink);opacity:.5">Over ons</div>
-        <h2 class="about-h2 reveal" style="--rv-d:.1s">Een jong en <em>dynamisch</em><br>schoonmaakbedrijf</h2>
-        <p class="about-lead reveal" style="--rv-d:.2s">Feijmo Schoonmaakdiensten is een modern bedrijf met een unieke kijk op schoonmaak. Wij geloven dat een schone omgeving begint bij een gemotiveerd team — fijn werken bij ons, fijn resultaat bij u.</p>
-        <p class="about-body reveal" style="--rv-d:.25s">Vanuit Beuningen bedienen wij particulieren en bedrijven in de regio. Onze medewerkers zijn communicatief, betrouwbaar en houden nauwkeurig bij wat er gedaan is en wat er nog staat te doen.</p>
+        <div class="services-eyebrow reveal">Over ons</div>
+        <h2 class="sec-h2 reveal" style="--rv-d:.1s">Schoonmaak<br>met <em>aandacht</em></h2>
+        <p class="sec-text reveal" style="--rv-d:.2s">Wij zijn Cyntia en Sacha, samen Feijmo Schoonmaakdiensten. Vijf jaar geleden maakten we de overstap uit de transportwereld en de detailhandel. We wilden een schoonmaakbedrijf waar goed werk en continuïteit vooropstaan, voor onze klanten én voor onze medewerkers. Professionele en gemotiveerde medewerkers vormen de motor van ons frisse en jonge bedrijf!</p>
+        <p class="sec-text reveal" style="--rv-d:.3s;margin-bottom:32px">Het klassieke ‘rondje met de stofdoek’ is niets voor ons. Onze medewerkers kijken echt naar de omgeving waarin ze werken en nemen ook lastig bereikbare hoekjes en randjes mee. Zien ze iets dat niet op de lijst staat? Dan geven ze dat aan en zoeken we samen met u naar een oplossing.</p>
         <button class="btn lg about-cta" onclick="openModal()">
           Vrijblijvende offerte
           <span class="dot">
@@ -637,65 +622,91 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
           </span>
         </button>
       </div>
-      <div class="about-right">
-        <div class="pillar reveal" style="--rv-d:.1s">
-          <div class="pillar-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.1L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l7.1-1.2z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg>
+      <img class="about-photo reveal" style="--rv-d:.2s" src="img/team.jpg" width="1400" height="933" loading="lazy" alt="Het schoonmaakteam van Feijmo in donkerblauwe bedrijfskleding">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="services-eyebrow reveal">Contact</div>
+        <h2 class="sec-h2 reveal" style="--rv-d:.1s">Heeft u een vraag?<br>Wij <em>helpen u graag</em></h2>
+        <p class="sec-text reveal" style="--rv-d:.2s">Bel of mail ons, of laat een bericht achter. Wij nemen zo snel mogelijk contact met u op.</p>
+        <ul class="contact-list">
+          <li class="reveal" style="--rv-d:0.25s">
+            <a class="contact-item" href="tel:0619636161">
+              <span class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 3h3l1.500 4.500-2 1.500a12 12 0 0 0 6 6l1.500-2 4.500 1.500v3a2.500 2.500 0 0 1-2.700 2.500A17 17 0 0 1 4 5.700 2.500 2.500 0 0 1 6.500 3z"/></svg></span>
+              <span><small>Telefoon</small>06 196 361 61</span>
+            </a>
+          </li>
+          <li class="reveal" style="--rv-d:0.3s">
+            <a class="contact-item" href="mailto:info@feijmo.nl">
+              <span class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span><small>E-mail</small>info@feijmo.nl</span>
+            </a>
+          </li>
+          <li class="reveal" style="--rv-d:0.35s">
+            <a class="contact-item" href="https://www.google.com/maps/search/?api=1&amp;query=Hommelstraat+34+6641KZ+Beuningen" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span>
+              <span><small>Adres</small>Hommelstraat 34, 6641KZ Beuningen</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-card reveal" style="--rv-d:.2s">
+        <h3>Stuur ons een bericht</h3>
+        <form class="modal-form" id="contactForm" onsubmit="sendContact(event)">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div class="form-group">
+            <label for="contactName">Naam</label>
+            <input id="contactName" name="Naam" type="text" autocomplete="name" placeholder="Uw naam" required>
           </div>
-          <div class="pillar-body">
-            <h3>Fris</h3>
-            <p>Jong, dynamisch en modern. Wij brengen een frisse kijk op schoonmaakdiensten.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactMail">E-mailadres</label>
+              <input id="contactMail" name="email" type="email" autocomplete="email" placeholder="uw@email.nl" required>
+            </div>
+            <div class="form-group">
+              <label for="contactTel">Telefoonnummer (optioneel)</label>
+              <input id="contactTel" name="Telefoonnummer" type="tel" autocomplete="tel" placeholder="06 — — — —">
+            </div>
           </div>
-        </div>
-        <div class="pillar reveal" style="--rv-d:.2s">
-          <div class="pillar-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="form-group">
+            <label for="contactMsg">Bericht</label>
+            <textarea id="contactMsg" name="Bericht" rows="4" maxlength="2000" placeholder="Waar kunnen wij u mee helpen?" required></textarea>
           </div>
-          <div class="pillar-body">
-            <h3>Flexibel</h3>
-            <p>Dagelijks, wekelijks of op maat. Wij plannen in zoals het u uitkomt.</p>
-          </div>
-        </div>
-        <div class="pillar reveal" style="--rv-d:.3s">
-          <div class="pillar-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg>
-          </div>
-          <div class="pillar-body">
-            <h3>Fijn</h3>
-            <p>Prettig in de omgang, betrouwbaar in de uitvoering. Fijn werken met ons team.</p>
-          </div>
-        </div>
+          <button class="modal-submit" id="contactSubmit" type="submit">Verstuur bericht</button>
+        </form>
+        <p class="form-status" id="contactStatus" role="status"></p>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="footer" id="contact">
+  <footer class="footer">
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-brand">
           <img src="img/Feijmo Schoonmaakdiensten-logo.png" alt="Feijmo" style="height:64px;width:auto;display:block">
-          <p class="footer-tagline">Fris, Flexibel en Fijn</p>
+          <p class="footer-tagline">Fris, flexibel en fijn</p>
+          <p class="footer-about">Feijmo Schoonmaakdiensten is het schoonmaakbedrijf van Cyntia en Sacha uit Beuningen. Met een betrokken team verzorgen wij de schoonmaak van kantoren, praktijken, scholen, restaurants en woningen in Beuningen en omstreken.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
             <h4>Diensten</h4>
             <ul>
-              <li><a href="#">Woningschoonmaak</a></li>
-              <li><a href="#">Zakelijke schoonmaak</a></li>
-              <li><a href="#">Glazenwassen</a></li>
-              <li><a href="#">Vloeronderhoud</a></li>
-              <li><a href="#">Opleverschoonmaak</a></li>
-              <li><a href="#">Periodiek onderhoud</a></li>
+              <li><a href="#diensten">Zakelijke schoonmaak</a></li>
+              <li><a href="#diensten">Particuliere schoonmaak</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>Bedrijf</h4>
             <ul>
-              <li><a href="#">Over ons</a></li>
-              <li><a href="#">Werkwijze</a></li>
-              <li><a href="#">Referenties</a></li>
-              <li><a href="#">Vrijblijvende offerte</a></li>
+              <li><a href="#werkwijze">Werkwijze</a></li>
+              <li><a href="#over-ons">Over ons</a></li>
+              <li><a href="#vacature" onclick="openInfo('vacature');return false">Vacature</a></li>
+              <li><a href="#" onclick="openModal();return false">Vrijblijvende offerte</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -703,8 +714,8 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
             <ul>
               <li><a href="tel:0619636161">06 196 361 61</a></li>
               <li><a href="mailto:info@feijmo.nl">info@feijmo.nl</a></li>
-              <li style="opacity:.45;cursor:default">Hommelstraat 34</li>
-              <li style="opacity:.45;cursor:default">6641KZ Beuningen</li>
+              <li style="font-size:14px;opacity:.7">Hommelstraat 34</li>
+              <li style="font-size:14px;opacity:.7">6641KZ Beuningen</li>
             </ul>
           </div>
         </div>
@@ -735,12 +746,8 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
         <div class="modal-slide">
           <h2 class="modal-title" style="margin-bottom:16px">Welke dienst heeft<br>u nodig?</h2>
           <div class="dienst-grid">
-            <button class="dienst-opt" onclick="toggleDienst(this)">Woningschoonmaak</button>
             <button class="dienst-opt" onclick="toggleDienst(this)">Zakelijke schoonmaak</button>
-            <button class="dienst-opt" onclick="toggleDienst(this)">Glazenwassen</button>
-            <button class="dienst-opt" onclick="toggleDienst(this)">Vloeronderhoud</button>
-            <button class="dienst-opt" onclick="toggleDienst(this)">Opleverschoonmaak</button>
-            <button class="dienst-opt" onclick="toggleDienst(this)">Periodiek onderhoud</button>
+            <button class="dienst-opt" onclick="toggleDienst(this)">Particuliere schoonmaak</button>
             <button class="dienst-opt" onclick="toggleDienst(this)" style="grid-column:1/-1">Anders / weet ik niet</button>
           </div>
           <button class="dienst-next" id="dienstNext" onclick="goStep(2)">Volgende →</button>
@@ -752,34 +759,144 @@ body.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Terug
           </button>
-          <h2 class="modal-title">Bijna klaar!</h2>
-          <p class="modal-sub">Wij nemen binnen 1 werkdag contact op.</p>
+          <h2 class="modal-title" id="offerTitle">Bijna klaar!</h2>
+          <p class="modal-sub">Wij nemen zo snel mogelijk contact met u op.</p>
           <div class="selected-badge" id="selectedBadge"></div>
-          <form class="modal-form" onsubmit="return false">
+          <form class="modal-form" id="offerForm" onsubmit="sendOffer(event)">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
             <div class="form-group">
-              <label>Naam</label>
-              <input type="text" placeholder="Uw naam">
+              <label for="offerName">Naam</label>
+              <input id="offerName" name="Naam" type="text" autocomplete="name" placeholder="Uw naam" required>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Telefoonnummer</label>
-                <input type="tel" placeholder="06 — — — —">
+                <label for="offerTel">Telefoonnummer</label>
+                <input id="offerTel" name="Telefoonnummer" type="tel" autocomplete="tel" placeholder="06 — — — —" required>
               </div>
               <div class="form-group">
-                <label>E-mailadres</label>
-                <input type="email" placeholder="uw@email.nl">
+                <label for="offerMail">E-mailadres</label>
+                <input id="offerMail" name="email" type="email" autocomplete="email" placeholder="uw@email.nl" required>
               </div>
             </div>
             <div class="form-group">
-              <label>Omschrijving (optioneel)</label>
-              <textarea placeholder="Vertel ons meer over uw situatie..." rows="3" style="font-family:inherit;font-size:14px;color:var(--ink);border:1.5px solid rgba(11,29,58,.13);border-radius:10px;padding:11px 14px;outline:none;resize:none;transition:border-color .2s;background:#fff;" onfocus="this.style.borderColor='var(--dot)'" onblur="this.style.borderColor='rgba(11,29,58,.13)'"></textarea>
+              <label for="offerMsg">Omschrijving (optioneel)</label>
+              <textarea id="offerMsg" name="Omschrijving" placeholder="Bijvoorbeeld het soort pand, de grootte en hoe vaak u schoonmaak nodig heeft" rows="3" style="font-family:inherit;font-size:14px;color:var(--ink);border:1.5px solid rgba(11,29,58,.13);border-radius:10px;padding:11px 14px;outline:none;resize:none;transition:border-color .2s;background:#fff;" onfocus="this.style.borderColor='var(--dot)'" onblur="this.style.borderColor='rgba(11,29,58,.13)'"></textarea>
             </div>
           </form>
-          <button type="button" class="modal-submit">Verstuur aanvraag →</button>
+          <p class="form-status" id="offerStatus" role="status"></p>
+          <button type="submit" form="offerForm" class="modal-submit" id="offerSubmit">Verstuur aanvraag →</button>
         </div>
 
       </div>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="infoOverlay" onclick="if(event.target===this)closeInfo()">
+  <div class="modal modal-info" role="dialog" aria-modal="true" aria-label="Meer informatie">
+    <button class="modal-close" type="button" aria-label="Sluiten" onclick="closeInfo()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="#0b1d3a" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <article id="info-zakelijk" hidden>
+      <div class="info-img" style="background-image:url('img/specialschoonmaak.png')"></div>
+      <div class="info-body">
+        <h2 class="modal-title">Zakelijke schoonmaak</h2>
+        <p>Wij weten van aanpakken! Werken in een frisse, schone omgeving is prettig voor uzelf, uw medewerkers en uw bezoekers. En een opgeruimd, schoon pand is een visitekaartje voor uw onderneming.</p>
+        <p>Of het nu gaat om een kantoor, praktijk, school of restaurant: we nemen samen met u de wensen en mogelijkheden door. Daarna gaan we aan de slag op de momenten die u het beste uitkomen.</p>
+        <button type="button" class="modal-submit" onclick="closeInfo();openModal('Zakelijke schoonmaak')">Vrijblijvende offerte →</button>
+      </div>
+    </article>
+    <article id="info-particulier" hidden>
+      <div class="info-img" style="background-image:url('img/woningschoonmaak.png')"></div>
+      <div class="info-body">
+        <h2 class="modal-title">Particuliere schoonmaak</h2>
+        <p>Niets lijkt zo snel vuil te worden als een huis. Of u nu alleen woont of met een gezin en huisdieren. Heeft u geen tijd om zelf schoon te maken, of lukt het om een andere reden even niet? Dan helpen wij u graag.</p>
+        <p>We bespreken samen uw wensen en de mogelijkheden. Of u nu thuis bent of aan het werk, wij maken uw huis van boven tot onder schoon. Niet alleen oppervlakkig, maar tot in de lastigste hoekjes en gaatjes.</p>
+        <p>Want niets is fijner dan thuiskomen in een schoon huis.</p>
+        <button type="button" class="modal-submit" onclick="closeInfo();openModal('Particuliere schoonmaak')">Vrijblijvende offerte →</button>
+      </div>
+    </article>
+    <article id="info-vacature" hidden>
+      <div class="job-inner">
+        <div>
+          <div class="services-eyebrow">Vacature</div>
+          <h2 class="sec-h2">Kom jij ons<br><em>team versterken?</em></h2>
+          <p class="job-text">We zijn altijd op zoek naar extra helpende handen! Wil je de frisse wind door ons schoonmaakteam zijn, weet je hoe je de handen uit de mouwen moet steken en kun je goed omgaan met mensen? Dan zoeken we jou!</p>
+          <h3 class="job-sub">Wat wij van je vragen</h3>
+          <p class="job-text">Zelfstandigheid, enthousiasme, oog voor detail, een goed gevoel voor gastvrijheid, uitstekende communicatieve vaardigheden, klantgerichtheid en een goede teamspirit. Ervaring in de schoonmaak is een pré, de bereidheid om het te leren een must.</p>
+          <button class="btn lg" type="button" onclick="closeInfo();openJob()">
+            Solliciteer direct
+            <span class="dot">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6 3.5L10.5 8 6 12.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div class="job-card">
+          <h3>Schoonmaakhulp: wat wij je geven</h3>
+          <ul class="card-features">
+            <li>Een leuk, vlot team dat professioneel werkt in een informele sfeer</li>
+            <li>Fulltime of parttime, met werktijden altijd in overleg</li>
+            <li>Ruimte voor groei en ontwikkeling, onder professionele en ervaren begeleiding</li>
+            <li>Werk volgens de cao Schoonmaak- en Glazenwassersbranche</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<div class="modal-overlay" id="jobOverlay" onclick="if(event.target===this)closeJob()">
+  <div class="modal modal-job" role="dialog" aria-modal="true" aria-labelledby="jobTitle">
+    <button class="modal-close" type="button" aria-label="Sluiten" onclick="closeJob()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="#0b1d3a" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <h2 class="modal-title" id="jobTitle">Leuk dat je wilt<br>solliciteren!</h2>
+    <p class="modal-sub">Vul je gegevens in. Daarna opent je e-mailprogramma met een kant-en-klaar bericht aan ons.</p>
+    <form class="modal-form" id="jobForm" onsubmit="sendJob(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="jobName">Je naam</label>
+          <input id="jobName" name="Naam" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="jobBirth">Je geboortedatum</label>
+          <input id="jobBirth" name="Geboortedatum" type="date" autocomplete="bday" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="jobAddr">Je adres</label>
+          <input id="jobAddr" name="Adres" type="text" autocomplete="street-address" placeholder="Straat en huisnummer" required>
+        </div>
+        <div class="form-group">
+          <label for="jobZip">Je postcode</label>
+          <input id="jobZip" name="Postcode" type="text" autocomplete="postal-code" placeholder="1234 AB" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="jobMail">Je e-mailadres</label>
+          <input id="jobMail" name="E-mailadres" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="jobTel">Je telefoonnummer</label>
+          <input id="jobTel" name="Telefoonnummer" type="tel" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="jobMsg">Je bericht (optioneel)</label>
+        <textarea id="jobMsg" name="Bericht" rows="3" maxlength="2000"></textarea>
+      </div>
+      <div class="cv-note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2" stroke="#0b1d3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>Cv meesturen?</strong> Voeg het zelf als bijlage toe aan de e-mail die zo opent.</p>
+      </div>
+      <button type="submit" class="modal-submit">Open mijn e-mail →</button>
+      <p class="modal-note" id="jobStatus" role="status"></p>
+      <p class="modal-note">Lukt het niet? Mail naar <a href="mailto:info@feijmo.nl">info@feijmo.nl</a> of bel <a href="tel:0619636161">06 196 361 61</a>.</p>
+    </form>
   </div>
 </div>
 
@@ -1023,7 +1140,7 @@ function introTick(ts){
     tgtTip=curTip;tgtHalf=curHalf;tgtSoft=curSoft;
 
     // h1 reveal time-based
-    const hT=clamp01(elapsed/1800);
+    const hT=clamp01(elapsed/INTRO_DUR);
     paint(h1El._chars,hT,.35,FINAL_LIGHT,ACC_LIGHT,GHOST_LIGHT);
 
     drawBowl(ts);
@@ -1107,12 +1224,17 @@ onScroll();
 
 })();
 
-function openModal(){
+function openModal(dienst){
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow='hidden';
   document.querySelectorAll('.dienst-opt').forEach(b=>b.classList.remove('sel'));
   document.getElementById('dienstNext').classList.remove('active');
-  goStep(1);
+  offerStatus('');
+  offerSent(false);
+  // Vanaf een dienstkaart is de dienst al bekend: direct door naar stap 2
+  const known=dienst&&[...document.querySelectorAll('.dienst-opt')].find(b=>b.textContent.trim()===dienst);
+  if(known) toggleDienst(known);
+  goStep(known?2:1);
 }
 function closeModal(e){
   if(e && e.target!==document.getElementById('modalOverlay')) return;
@@ -1131,7 +1253,133 @@ function toggleDienst(el){
   const anySelected=document.querySelectorAll('.dienst-opt.sel').length>0;
   document.getElementById('dienstNext').classList.toggle('active',anySelected);
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeJob();closeInfo()}});
+
+// ── Mobiel menu ────────────────────────────────────────────────────────────
+(function(){
+  const nav=document.getElementById('nav');
+  const btn=document.getElementById('navToggle');
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'Menu sluiten':'Menu');
+  }
+  btn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  document.getElementById('navLinks').addEventListener('click',e=>{if(e.target.closest('a,button')) setMenu(false)});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target)) setMenu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') setMenu(false)});
+})();
+
+// ── Meer info ──────────────────────────────────────────────────────────────
+function openInfo(key){
+  document.querySelectorAll('#infoOverlay article').forEach(a=>a.hidden=a.id!=='info-'+key);
+  const modal=document.querySelector('#infoOverlay .modal');
+  modal.classList.toggle('wide',key==='vacature');
+  modal.scrollTop=0;
+  document.getElementById('infoOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+// Directe link naar de vacature (feijmo.nl/#vacature) opent de pop-up
+if(location.hash==='#vacature') openInfo('vacature');
+function closeInfo(){
+  document.getElementById('infoOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── Offerte via Web3Forms ──────────────────────────────────────────────────
+// Plak hier de access key van web3forms.com. Deze key is openbaar en mag in de code staan.
+const WEB3FORMS_KEY='594ec41d-3b56-4f25-ac1c-d85351693185';
+function offerStatus(text,isError){
+  const el=document.getElementById('offerStatus');
+  el.textContent=text;
+  el.classList.toggle('err',!!isError);
+}
+function offerSent(sent){
+  const title=document.getElementById('offerTitle');
+  title.textContent=sent?'Aanvraag verstuurd':'Bijna klaar!';
+  title.parentElement.classList.toggle('sent',sent);
+}
+async function sendOffer(e){
+  e.preventDefault();
+  const form=document.getElementById('offerForm');
+  const btn=document.getElementById('offerSubmit');
+  const failed='Versturen is niet gelukt. Mail ons op info@feijmo.nl of bel 06 196 361 61.';
+  if(!WEB3FORMS_KEY){
+    console.error('Web3Forms: WEB3FORMS_KEY is nog niet ingevuld.');
+    offerStatus(failed,true);
+    return;
+  }
+  const data=new FormData(form);
+  data.append('access_key',WEB3FORMS_KEY);
+  data.append('subject','Offerteaanvraag van '+data.get('Naam'));
+  data.append('from_name','Website Feijmo');
+  data.append('Dienst',document.getElementById('selectedBadge').textContent);
+  btn.disabled=true;
+  offerStatus('Bezig met versturen...');
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,headers:{Accept:'application/json'}});
+    const out=await res.json();
+    if(!res.ok||!out.success) throw new Error(out.message||res.status);
+    form.reset();
+    offerSent(true);
+    offerStatus('Bedankt voor uw aanvraag! Wij nemen zo snel mogelijk contact met u op.');
+  }catch(err){
+    console.error('Web3Forms:',err);
+    offerStatus(failed,true);
+  }
+  btn.disabled=false;
+}
+
+// ── Contactformulier via Web3Forms ─────────────────────────────────────────
+async function sendContact(e){
+  e.preventDefault();
+  const form=document.getElementById('contactForm');
+  const btn=document.getElementById('contactSubmit');
+  const status=document.getElementById('contactStatus');
+  const show=(text,isError)=>{status.textContent=text;status.classList.toggle('err',!!isError)};
+  const data=new FormData(form);
+  data.append('access_key',WEB3FORMS_KEY);
+  data.append('subject','Contactbericht van '+data.get('Naam'));
+  data.append('from_name','Website Feijmo');
+  btn.disabled=true;
+  show('Bezig met versturen...');
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,headers:{Accept:'application/json'}});
+    const out=await res.json();
+    if(!res.ok||!out.success) throw new Error(out.message||res.status);
+    form.reset();
+    show('Bedankt voor uw bericht! Wij nemen zo snel mogelijk contact met u op.');
+  }catch(err){
+    console.error('Web3Forms:',err);
+    show('Versturen is niet gelukt. Mail ons op info@feijmo.nl of bel 06 196 361 61.',true);
+  }
+  btn.disabled=false;
+}
+
+// ── Sollicitatie ───────────────────────────────────────────────────────────
+function openJob(){
+  document.getElementById('jobOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeJob(){
+  document.getElementById('jobOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function jobMailto(){
+  const lines=['Hallo Cyntia en Sacha,','','Ik reageer op de vacature Schoonmaakhulp.',''];
+  for(const [k,v] of new FormData(document.getElementById('jobForm'))){
+    if(!v.trim()) continue;
+    if(k==='Bericht') lines.push('',v.trim());
+    else lines.push(k+': '+(k==='Geboortedatum'?v.split('-').reverse().join('-'):v.trim()));
+  }
+  const name=document.getElementById('jobName').value.trim();
+  return 'mailto:info@feijmo.nl?subject='+encodeURIComponent('Sollicitatie van '+name)+'&body='+encodeURIComponent(lines.join('\n').replace(/\r?\n/g,'\r\n'));
+}
+function sendJob(e){
+  e.preventDefault();
+  document.getElementById('jobStatus').textContent='Je e-mail staat klaar. Voeg je cv toe en vergeet niet om hem te versturen.';
+  window.location.href=jobMailto();
+}
 
 // ── Scroll reveal ──────────────────────────────────────────────────────────
 const revealObs=new IntersectionObserver(entries=>{
